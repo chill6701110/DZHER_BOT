@@ -19,7 +19,7 @@ export const getAnswerOnPhoto = async (message, id, url) => {
           role: "user",
           content: [
             { type: "text", text: `${message}` },
-            { type: "image_url", image_url: { url: url } },
+            { type: "image_url", image_url: { url: url || "" } },
           ],
         },
       ],
@@ -34,7 +34,6 @@ export const getAnswerOnPhoto = async (message, id, url) => {
     existingUser.countMessages += 1;
     existingUser.spentTokens += data.usage.total_tokens;
     existingUser.save();
-    logger.info(data);
     return data.choices[0].message.content;
   } catch (error) {
     logger.error("Ошибка в дата слое photoChat");
